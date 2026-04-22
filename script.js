@@ -35,6 +35,8 @@
     cityName.textContent = data.name
     degree.textContent = Math.round(data.main.temp) + "°"
     status.textContent = data.weather[0].main
+      const weatherType = data.weather[0].main
+    setEmoji(weatherType)
     
     
 
@@ -64,7 +66,17 @@
       alert("Api failed or No internet connection ")
       console.log(error);
       
+      
     }
 
   }
+
+
+     function setEmoji(weatherType) {
+  if (weatherType === "Clear") emojis.textContent = "☀️"
+  else if (weatherType === "Clouds") emojis.textContent = "☁️"
+  else if (weatherType === "Rain") emojis.textContent = "🌧️"
+  else if (weatherType === "Snow") emojis.textContent = "❄️"
+  else emojis.textContent = "🌤️"
+} 
 
